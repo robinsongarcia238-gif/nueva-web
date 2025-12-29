@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Analistas Empresariales del Ecuador</title>
+
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Íconos Lucide -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+
+    <!-- Estilos personalizados -->
+    <style>
+        /* Animaciones utilizadas en tu App.jsx */
+        @keyframes blob {
+          0% { transform: translate(0px, 0px) scale(1); }
+          33% { transform: translate(30px, -50px) scale(1.1); }
+          66% { transform: translate(-20px, 20px) scale(0.9); }
+          100% { transform: translate(0px, 0px) scale(1); }
+        }
+        @keyframes float {
+          0% { transform: translateY(0px); }
+          50% { transform: translateY(-15px); }
+          100% { transform: translateY(0px); }
+        }
+        @keyframes float-button {
+          0% { transform: translateY(0px); }
+          50% { transform: translateY(-5px); }
+          100% { transform: translateY(0px); }
+        }
+        @keyframes float-title {
+          0% { transform: translateY(0); }
+          50% { transform: translateY(-3px); }
+          100% { transform: translateY(0); }
+        }
+        @keyframes pulse-slow {
+          0%, 100% { opacity: 0.2; transform: scale(1); }
+          50% { opacity: 0.25; transform: scale(1.05); }
+        }
+        @keyframes gradient-x {
+          0% { background-position: 0% 50%; }
+          50% { background-position: 100% 50%; }
+          100% { background-position: 0% 50%; }
+        }
+        @keyframes slow-pan {
+          0% { transform: scale(1.05) translate(0,0); }
+          50% { transform: scale(1.15) translate(-1%, -1%); }
+          100% { transform: scale(1.05) translate(0,0); }
+        }
+        @keyframes fadeInUp {
+          to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-float { animation: float 6s ease-in-out infinite; }
+        .animate-float-button { animation: float-button 4s ease-in-out infinite; }
+        .animate-float-title { animation: float-title 4s ease-in-out infinite alternate; }
+        .animate-gradient-x { background-size: 200% 200%; animation: gradient-x 3s ease infinite; }
+        .animate-slow-pan { animation: slow-pan 20s infinite ease-in-out alternate; }
+        .animate-fade-in-up { opacity: 0; transform: translateY(20px); animation: fadeInUp 0.8s ease-out forwards; }
+
+        .page { display: none; }
+        .active-page { display: block !important; }
+    </style>
+</head>
+
+<body class="font-sans bg-slate-50 text-slate-800">
+
+<!-- ---------------- NAVBAR SPA ---------------- -->
+<nav id="navbar" class="fixed w-full z-40 bg-white/80 backdrop-blur-lg shadow-lg py-3 transition-all">
+    <div class="container mx-auto px-6 flex justify-between items-center">
+
+        <!-- Logo -->
+        <div onclick="showSection('home')" class="flex items-center cursor-pointer">
+            <div class="bg-gradient-to-br from-blue-600 to-teal-500 p-2 rounded-xl shadow-lg">
+                <i data-lucide="shield-check" class="text-white w-6 h-6"></i>
+            </div>
+        </div>
+
+        <!-- Menú Desktop -->
+       <div class="hidden md:flex space-x-6 font-semibold items-center">
+    <button onclick="showSection('home')" class="hover:text-blue-600 transition">Inicio</button>
+    <button onclick="showSection('services')" class="hover:text-blue-600 transition">Servicios</button>
+    <button onclick="showSection('channels')" class="hover:text-blue-600 transition">Canales</button>
+    <button onclick="showSection('about')" class="hover:text-blue-600 transition">Nosotros</button>
+    <button onclick="showSection('contact')" class="hover:text-blue-600 transition">Contacto</button>
+
+    <!-- Botón Ingreso al Sistema -->
+    <a href="https://master.d1gpc5a9at5j7w.amplifyapp.com/"
+       class="ml-4 px-5 py-2 rounded-full bg-blue-600 text-white font-bold hover:bg-blue-700 transition shadow">
+        Ingreso al sistema
+    </a>
+</div>
+
+
+        <!-- Menú Móvil -->
+        <button id="mobileMenuBtn" class="md:hidden">
+            <i data-lucide="menu" class="w-6 h-6"></i>
+        </button>
+    </div>
+
+    <!-- Menú Móvil desplegable -->
+    <div id="mobileMenu" class="hidden flex-col bg-white/95 backdrop-blur p-6 shadow-xl md:hidden">
+        <button onclick="showSection('home')" class="py-2 text-left">Inicio</button>
+        <button onclick="showSection('services')" class="py-2 text-left">Servicios</button>
+        <button onclick="showSection('channels')" class="py-2 text-left">Canales</button>
+        <button onclick="showSection('about')" class="py-2 text-left">Nosotros</button>
+        <button onclick="showSection('contact')" class="py-2 text-left">Contacto</button>
+    </div>
+</nav>
+
+<!-- ESPACIADOR -->
+<div class="h-24"></div>
+
+<!-- ----------------- CONTENEDORES SPA -------------------- -->
+<div id="home" class="page active-page">
+    <!-- --------------------- HOME PAGE --------------------- -->
+    <section class="relative bg-slate-900 min-h-screen flex items-center overflow-hidden">
+
+        <!-- Fondo -->
+        <div class="absolute inset-0 opacity-20 bg-[url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=2070&q=80')] bg-cover bg-center animate-pulse-slow"></div>
+        <div class="absolute inset-0 bg-gradient-to-r from-slate-900 via-slate-900/95 to-blue-900/20"></div>
+
+        <!-- Blobs -->
+        <div class="absolute top-20 right-20 w-72 h-72 bg-blue-500 rounded-full mix-blend-multiply blur-3xl opacity-10 animate-blob"></div>
+        <div class="absolute bottom-20 left-20 w-72 h-72 bg-teal-500 rounded-full mix-blend-multiply blur-3xl opacity-10 animate-blob animation-delay-2000"></div>
+
+        <div class="container mx-auto px-6 relative z-10 grid lg:grid-cols-2 gap-16 items-center">
+            
+            <!-- Textos -->
+            <div class="space-y-10 animate-fade-in-up">
+                <h1 class="text-5xl md:text-7xl font-extrabold tracking-tight leading-tight">
+                    <span class="block text-transparent bg-clip-text bg-gradient-to-r from-blue-200 to-white animate-gradient-x animate-float-title">
+                        Analistas
+                    </span>
+                    <span class="block text-transparent bg-clip-text bg-gradient-to-r from-white to-teal-200 animate-gradient-x animate-float-title">
+                        Empresariales
+                    </span>
+                </h1>
+
+                <div class="flex items-center space-x-4">
+                    <div class="h-1 w-12 bg-blue-500"></div>
+                    <p class="text-xl text-blue-200 tracking-[0.4em] uppercase">Del Ecuador</p>
+                </div>
+
+                <p class="text-xl text-white font-medium">
+                    Seguridad Comercial e Innovación.
+                </p>
+
+                <p class="text-lg text-slate-300 leading-relaxed border-l-4 border-blue-500/50 pl-6 max-w-xl">
+                    Fusionamos el análisis de riesgos avanzado con tecnología de vanguardia para potenciar su crecimiento.
+                </p>
+
+                <div class="flex flex-col sm:flex-row gap-4 pt-4">
+                    <button onclick="showSection('services')" class="px-8 py-4 rounded-full font-bold bg-gradient-to-r from-blue-700 to-blue-500 text-white shadow-lg hover:scale-105 transition flex items-center gap-2">
+                        Explorar Servicios 
+                        <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                    </button>
+
+                    <button onclick="showSection('contact')" class="px-8 py-4 rounded-full font-bold bg-white text-slate-700 shadow hover:bg-slate-100 transition">
+                        Contáctanos
+                    </button>
+                </div>
+            </div>
+
+            <!-- Imagen Decorativa -->
+            <div class="hidden lg:block relative animate-float">
+                <div class="absolute -inset-1 bg-gradient-to-r from-blue-500 to-teal-400 rounded-2xl blur-lg opacity-30"></div>
+                <div class="relative rounded-2xl overflow-hidden shadow-2xl border border-slate-700/50 bg-slate-800">
+                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1000&q=80"
+                         class="w-full h-full object-cover transition-transform duration-1000 hover:scale-105" />
+
+                    <div class="absolute bottom-8 left-8 right-8 bg-white/10 backdrop-blur-md border border-white/20 p-6 rounded-xl shadow-xl">
+                        <div class="flex justify-between items-center text-white">
+                            <div>
+                                <p class="text-xs text-blue-200 uppercase font-bold">Respaldo Total</p>
+                                <p class="text-2xl font-bold mt-1">Garantía 100%</p>
+                            </div>
+                            <div class="h-12 w-12 bg-gradient-to-br from-blue-500 to-teal-400 rounded-full flex items-center justify-center shadow-lg">
+                                <i data-lucide="shield-check" class="w-6 h-6 text-white"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+</div> <!-- CIERRE DEL CONTENEDOR HOME -->
+
+<!-- ------------------------------------------------------ -->
+<!-- ----------------- SERVICES SECTION ------------------- -->
+<!-- ------------------------------------------------------ -->
+
+<div id="services" class="page">
+
+    <section class="pt-32 pb-24 bg-slate-50">
+        <div class="container mx-auto px-6">
+
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold text-slate-900 mb-4">Nuestras Soluciones</h2>
+                <div class="h-1.5 w-24 bg-gradient-to-r from-blue-600 to-teal-400 mx-auto rounded-full mb-4"></div>
+                <p class="text-lg text-slate-600 max-w-2xl mx-auto">
+                    Un portafolio diseñado para cubrir cada aspecto de la seguridad comercial y la presencia digital de su empresa.
+                </p>
+            </div>
+
+            <!-- ------ Gestión Comercial ------ -->
+            <div class="mb-24">
+                <div class="flex items-center mb-10">
+                    <div class="bg-blue-600 p-2 rounded-lg mr-4 shadow-lg">
+                        <i data-lucide="shield-check" class="text-white w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-slate-800">Gestiones Comerciales</h3>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+
+                    <!-- Tarjeta 1 -->
+                    <div class="bg-white rounded-2xl shadow-lg hover:shadow-2xl border border-slate-100 overflow-hidden">
+                        <div class="relative h-56">
+                            <img src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=800"
+                                 class="w-full h-full object-cover animate-slow-pan" />
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-900/70 to-transparent"></div>
+
+                            <div class="absolute bottom-4 left-6 bg-blue-600 p-3 rounded-xl shadow-lg">
+                                <i data-lucide="shield-check" class="text-white w-6 h-6"></i>
+                            </div>
+                        </div>
+
+                        <div class="p-8">
+                            <h3 class="text-xl font-bold text-slate-800 mb-3">Autorización de Cheques</h3>
+                            <p class="text-slate-600 mb-6 text-sm leading-relaxed">
+                                Sistema de verificación en tiempo real para la aceptación de cheques.
+                            </p>
+
+                            <ul class="space-y-3 text-sm text-slate-500">
+                                <li class="flex items-start"><i data-lucide="check-circle" class="w-4 h-4 text-teal-500 mr-2"></i> Verificación de Datos</li>
+                                <li class="flex items-start"><i data-lucide="check-circle" class="w-4 h-4 text-teal-500 mr-2"></i> Análisis de historial</li>
+                                <li class="flex items-start"><i data-lucide="check-circle" class="w-4 h-4 text-teal-500 mr-2"></i> Respaldo operativo en la transacción</li>
+                                <li class="flex items-start"><i data-lucide="check-circle" class="w-4 h-4 text-teal-500 mr-2"></i> Respuesta inmediata</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Tarjeta 2 -->
+                    <div class="bg-white rounded-2xl shadow-lg hover:shadow-2xl border border-slate-100 overflow-hidden">
+                        <div class="relative h-56">
+                            <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=800"
+                                 class="w-full h-full object-cover animate-slow-pan" />
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-900/70 to-transparent"></div>
+                            <div class="absolute bottom-4 left-6 bg-blue-600 p-3 rounded-xl shadow-lg">
+                                <i data-lucide="credit-card" class="text-white w-6 h-6"></i>
+                            </div>
+                        </div>
+
+                        <div class="p-8">
+                            <h3 class="text-xl font-bold text-slate-800 mb-3">Cheques Posfechados</h3>
+                            <p class="text-slate-600 mb-6 text-sm leading-relaxed">
+                                Optimización de ventas diferidas mediante análisis y control comercial.
+                            </p>
+
+                            <ul class="space-y-3 text-sm text-slate-500">
+                                <li class="flex items-start"><i data-lucide="check-circle" class="w-4 h-4 text-teal-500 mr-2"></i> Gestión Comercial</li>
+                                <li class="flex items-start"><i data-lucide="check-circle" class="w-4 h-4 text-teal-500 mr-2"></i> Seguridad General</li>
+                                <li class="flex items-start"><i data-lucide="check-circle" class="w-4 h-4 text-teal-500 mr-2"></i> Análisis de Riesgo</li>
+                                <li class="flex items-start"><i data-lucide="check-circle" class="w-4 h-4 text-teal-500 mr-2"></i> Soporte Empresarial</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Tarjeta 3 -->
+                    <div class="bg-white rounded-2xl shadow-lg hover:shadow-2xl border border-slate-100 overflow-hidden">
+                        <div class="relative h-56">
+                            <img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=800"
+                                 class="w-full h-full object-cover animate-slow-pan" />
+                            <div class="absolute inset-0 bg-gradient">
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-900/70 to-transparent"></div>
+                            <div class="absolute bottom-4 left-6 bg-blue-600 p-3 rounded-xl shadow-lg">
+                                <i data-lucide="file-text" class="text-white w-6 h-6"></i>
+                            </div>
+                        </div>
+
+                        <div class="p-8">
+                            <h3 class="text-xl font-bold text-slate-800 mb-3">Análisis y Autorización de Letras de Cambio</h3>
+                            <p class="text-slate-600 mb-6 text-sm leading-relaxed">
+                                Servicio ágil y confiable para la autorización de letras de cambio.
+                            </p>
+
+                            <ul class="space-y-3 text-sm text-slate-500">
+                                <li class="flex items-start"><i data-lucide="check-circle" class="w-4 h-4 text-teal-500 mr-2"></i> Análisis comercial</li>
+                                <li class="flex items-start"><i data-lucide="check-circle" class="w-4 h-4 text-teal-500 mr-2"></i> Ejecución oportuna</li>
+                                <li class="flex items-start"><i data-lucide="check-circle" class="w-4 h-4 text-teal-500 mr-2"></i> Análisis de capacidad</li>
+                                <li class="flex items-start"><i data-lucide="check-circle" class="w-4 h-4 text-teal-500 mr-2"></i> Servicio integral</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- ------ Soluciones Tecnológicas ------ -->
+            <div>
+                <div class="flex items-center mb-10">
+                    <div class="bg-indigo-600 p-2 rounded-lg mr-4 shadow-lg">
+                        <i data-lucide="bot" class="text-white w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-slate-800">Soluciones Tecnológicas</h3>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+
+                    <!-- Desarrollo Web -->
+                    <div class="bg-white rounded-2xl shadow-lg hover:shadow-2xl border border-slate-100 overflow-hidden">
+                        <div class="relative h-56">
+                            <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800"
+                                 class="w-full h-full object-cover animate-slow-pan" />
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-900/70 to-transparent"></div>
+                            <div class="absolute bottom-4 left-6 bg-indigo-600 p-3 rounded-xl shadow-lg">
+                                <i data-lucide="globe" class="text-white w-6 h-6"></i>
+                            </div>
+                        </div>
+
+                        <div class="p-8">
+                            <h3 class="text-xl font-bold text-slate-800 mb-3">Desarrollo Web</h3>
+                            <p class="text-slate-600 mb-6 text-sm leading-relaxed">
+                                Sitios web modernos, responsivos y optimizados para SEO.
+                            </p>
+
+                            <ul class="space-y-3 text-sm text-slate-500">
+                                <li class="flex items-start"><i data-lucide="check-circle" class="w-4 h-4 text-indigo-500 mr-2"></i> Diseño UX/UI</li>
+                                <li class="flex items-start"><i data-lucide="check-circle" class="w-4 h-4 text-indigo-500 mr-2"></i> E-commerce</li>
+                                <li class="flex items-start"><i data-lucide="check-circle" class="w-4 h-4 text-indigo-500 mr-2"></i> Optimización móvil</li>
+                                <li class="flex items-start"><i data-lucide="check-circle" class="w-4 h-4 text-indigo-500 mr-2"></i> Pasarelas de pago</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Chatbots IA -->
+                    <div class="bg-white rounded-2xl shadow-lg hover:shadow-2xl border border-slate-100 overflow-hidden">
+                        <div class="relative h-56">
+                            <img src="https://images.unsplash.com/photo-1531746790731-6c087fecd65a?auto=format&fit=crop&w=800"
+                                 class="w-full h-full object-cover animate-slow-pan" />
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-900/70 to-transparent"></div>
+                            <div class="absolute bottom-4 left-6 bg-indigo-600 p-3 rounded-xl shadow-lg">
+                                <i data-lucide="bot" class="text-white w-6 h-6"></i>
+                            </div>
+                        </div>
+
+                        <div class="p-8">
+                            <h3 class="text-xl font-bold text-slate-800 mb-3">Chatbots IA</h3>
+                            <p class="text-slate-600 mb-6 text-sm leading-relaxed">
+                                Automatice su atención al cliente 24/7 con inteligencia artificial.
+                            </p>
+
+                            <ul class="space-y-3 text-sm text-slate-500">
+                                <li class="flex items-start"><i data-lucide="check-circle" class="w-4 h-4 text-indigo-500 mr-2"></i> WhatsApp Business</li>
+                                <li class="flex items-start"><i data-lucide="check-circle" class="w-4 h-4 text-indigo-500 mr-2"></i> Respuestas inteligentes</li>
+                                <li class="flex items-start"><i data-lucide="check-circle" class="w-4 h-4 text-indigo-500 mr-2"></i> Agendamiento citas</li>
+                                <li class="flex items-start"><i data-lucide="check-circle" class="w-4 h-4 text-indigo-500 mr-2"></i> Aprendizaje continuo</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+</div>
+
+<!-- ------------------------------------------------------ -->
+<!-- ----------------- CANALES DE ATENCIÓN ---------------- -->
+<!-- ------------------------------------------------------ -->
+
+<div id="channels" class="page">
+    <section class="pt-32 pb-20 bg-slate-900 text-white min-h-screen">
+        <div class="container mx-auto px-6">
+
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4">Canales de Atención</h2>
+                <div class="h-1.5 w-24 bg-gradient-to-r from-teal-400 to-blue-600 mx-auto rounded-full mb-4"></div>
+                <p class="text-lg text-slate-300 max-w-2xl mx-auto">
+                    Elija el método más cómodo para gestionar sus solicitudes de garantía.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
+
+                <!-- Call Center -->
+                <div class="bg-white/10 backdrop-blur border border-white/10 p-6 rounded-xl text-center shadow-xl hover:bg-white/20 transition">
+                    <img src="https://placehold.co/200x200/0b5394/ffffff?text=Call+Center"
+                         class="w-24 h-24 mx-auto mb-4 rounded-full shadow" />
+                    <h4 class="font-bold text-xl mb-3">Call Center</h4>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Atención personalizada y asistencia inmediata.
+                    </p>
+                </div>
+
+                <!-- Asistente IA -->
+                <div class="bg-white/10 backdrop-blur border border-white/10 p-6 rounded-xl text-center shadow-xl hover:bg-white/20 transition">
+                    <img src="https://placehold.co/200x200/546e7a/ffffff?text=Asistente+IA"
+                         class="w-24 h-24 mx-auto mb-4 rounded-full shadow" />
+                    <h4 class="font-bold text-xl mb-3">Asistente Virtual</h4>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Disponible 24/7 para consultas, registros y validaciones.
+                    </p>
+                </div>
+
+                <!-- Página Web -->
+                <div class="bg-white/10 backdrop-blur border border-white/10 p-6 rounded-xl text-center shadow-xl hover:bg-white/20 transition">
+                    <img src="https://placehold.co/200x200/00796b/ffffff?text=Web+Online"
+                         class="w-24 h-24 mx-auto mb-4 rounded-full shadow" />
+                    <h4 class="font-bold text-xl mb-3">Página Web</h4>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Solicitudes rápidas y seguras sin llamadas adicionales.
+                    </p>
+                </div>
+
+                <!-- WhatsApp -->
+                <div class="bg-white/10 backdrop-blur border border-white/10 p-6 rounded-xl text-center shadow-xl hover:bg-white/20 transition">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg"
+                         class="w-24 h-24 mx-auto mb-4 rounded-full shadow" />
+                    <h4 class="font-bold text-xl mb-3">WhatsApp</h4>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Gestión cómoda desde su celular en cualquier momento.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+</div>
+
+
+<!-- ------------------------------------------------------ -->
+<!-- ---------------------- NOSOTROS ----------------------- -->
+<!-- ------------------------------------------------------ -->
+
+<div id="about" class="page">
+    <section class="pt-32 pb-24 bg-white min-h-screen">
+        <div class="container mx-auto px-6">
+
+            <!-- Historia -->
+            <div class="grid md:grid-cols-2 gap-16 items-center mb-24">
+
+                <div class="relative group order-2 md:order-1">
+                    <div class="absolute -inset-4 bg-gradient-to-r from-blue-600 to-teal-400 rounded-2xl opacity-20 group-hover:opacity-40 blur transition"></div>
+
+                    <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=1632&q=80"
+                         class="relative rounded-2xl shadow-2xl" />
+                </div>
+
+                <div class="order-1 md:order-2 space-y-6">
+                    <h2 class="text-4xl font-bold text-slate-900">Nuestra Esencia</h2>
+
+                    <p class="text-lg text-slate-600 leading-relaxed">
+                        Nacimos con la visión de fortalecer el tejido empresarial ecuatoriano. Somos una firma multidisciplinaria que entiende que la 
+                        <strong class="text-blue-600">mayor seguridad en la gestión comercial de cobros</strong> y la 
+                        <strong class="text-teal-600">innovación tecnológica</strong> son esenciales en el comercio moderno.
+                    </p>
+
+                    <p class="text-lg text-slate-600 leading-relaxed">
+                        Contamos con analistas de riesgo, expertos legales y desarrolladores senior trabajando para ofrecer tranquilidad y crecimiento.
+                    </p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-4">
+                        <div class="bg-slate-50 p-6 rounded-xl border-l-4 border-blue-600">
+                            <h4 class="font-bold text-xl mb-2">Misión</h4>
+                            <p class="text-sm text-slate-500">
+                                Respaldar operativamente a nuestros clientes y digitalizar sus operaciones.
+                            </p>
+                        </div>
+
+                        <div class="bg-slate-50 p-6 rounded-xl border-l-4 border-teal-500">
+                            <h4 class="font-bold text-xl mb-2">Visión</h4>
+                            <p class="text-sm text-slate-500">
+                                Ser el socio estratégico #1 del Ecuador en solvencia comercial y tecnología.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+</div>
+<!-- ------------------------------------------------------ -->
+<!-- ------------------------ CONTACTO --------------------- -->
+<!-- ------------------------------------------------------ -->
+
+<div id="contact" class="page">
+    <section class="pt-32 pb-24 bg-slate-50 min-h-screen">
+        <div class="container mx-auto px-6">
+
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold text-slate-900 mb-4">Contáctanos</h2>
+                <div class="h-1.5 w-24 bg-gradient-to-r from-blue-600 to-teal-400 mx-auto rounded-full mb-4"></div>
+                <p class="text-lg text-slate-600 max-w-2xl mx-auto">
+                    Estamos disponibles 24/7 para asistirle.
+                </p>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-16">
+
+                <!-- Información -->
+                <div class="space-y-6">
+                    <h3 class="text-3xl font-bold text-slate-900">Información Directa</h3>
+
+                    <p class="text-slate-600 text-lg">
+                        Puede contactarnos a través de cualquiera de nuestros canales oficiales.
+                    </p>
+
+                    <div class="space-y-4">
+                        <p class="flex items-center text-slate-700">
+                            <i data-lucide="mail" class="w-6 h-6 text-blue-600 mr-3"></i>
+                            solicitudes@anecsas.com
+                        </p>
+
+                        <p class="flex items-center text-slate-700">
+                            <i data-lucide="phone" class="w-6 h-6 text-blue-600 mr-3"></i>
+                            099-415-1323
+                        </p>
+
+                        <p class="flex items-center text-slate-700">
+                            <i data-lucide="clock" class="w-6 h-6 text-blue-600 mr-3"></i>
+                            Atención 24/7, 365 días del año
+                        </p>
+                    </div>
+
+                </div>
+
+                <!-- Formulario -->
+                <div class="bg-white p-8 rounded-2xl shadow-lg border border-slate-200">
+                    <h3 class="text-2xl font-bold mb-6 text-slate-900">Envíanos un mensaje</h3>
+
+                    <form class="space-y-6">
+                        <div>
+                            <label class="text-sm font-semibold text-slate-700">Nombre</label>
+                            <input type="text" class="w-full mt-2 p-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500" placeholder="Tu nombre">
+                        </div>
+
+                        <div>
+                            <label class="text-sm font-semibold text-slate-700">Correo</label>
+                            <input type="email" class="w-full mt-2 p-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500" placeholder="email@ejemplo.com">
+                        </div>
+
+                        <div>
+                            <label class="text-sm font-semibold text-slate-700">Mensaje</label>
+                            <textarea class="w-full mt-2 p-3 rounded-xl border border-slate-300 h-32 focus:ring-2 focus:ring-blue-500" placeholder="Escribe tu mensaje"></textarea>
+                        </div>
+
+                        <button type="button" class="w-full py-4 rounded-xl bg-blue-600 text-white font-bold hover:bg-blue-700 transition">
+                            Enviar mensaje
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+</div>
+
+
+
+<!-- ------------------------------------------------------ -->
+<!-- ------------------------- FOOTER ---------------------- -->
+<!-- ------------------------------------------------------ -->
+
+<footer class="bg-slate-900 py-10 text-center text-slate-400">
+    <p class="font-semibold tracking-wide">&copy; 2025 Analistas Empresariales del Ecuador ANEC S.A.S.</p>
+    <p class="text-sm mt-2">Todos los derechos reservados.</p>
+</footer>
+
+
+<!-- ------------------------------------------------------ -->
+<!-- ------------ BOTÓN FLOTANTE WHATSAPP ------------------ -->
+<!-- ------------------------------------------------------ -->
+
+<a href="https://wa.me/593987830477"
+   class="fixed bottom-6 right-6 bg-green-500 hover:bg-green-600 text-white p-4 rounded-full shadow-xl transition animate-float-button z-50">
+    <i data-lucide="message-circle" class="w-6 h-6"></i>
+</a>
+
+
+
+<!-- ------------------------------------------------------ -->
+<!-- -------------------------- SCRIPTS -------------------- -->
+<!-- ------------------------------------------------------ -->
+
+<script>
+    // Inicializar íconos Lucide
+    lucide.createIcons();
+
+    // SPA — Mostrar secciones sin recargar (igual React)
+    function showSection(id) {
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active-page'));
+        document.getElementById(id).classList.add('active-page');
+
+        // Cerrar menú móvil al navegar
+        document.getElementById("mobileMenu").classList.add("hidden");
+    }
+
+    // Menú móvil
+    document.getElementById("mobileMenuBtn").addEventListener("click", () => {
+        document.getElementById("mobileMenu").classList.toggle("hidden");
+    });
+</script>
+
+</body>
+</html>
